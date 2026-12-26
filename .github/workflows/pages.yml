@@ -1,10 +1,11 @@
 # Serves the self-contained viz at https://vigji.github.io/muse-spark-open-charter/
+# and Kimi's identity document at https://vigji.github.io/muse-spark-open-charter/kimi/
 name: Deploy viz to Pages
 
 on:
   push:
     branches: ["main"]
-    paths: ["reconstruction/viz/charter_viz_standalone.html", ".github/workflows/pages.yml"]
+    paths: ["reconstruction/viz/charter_viz_standalone.html", "kimi/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Stage site
-        run: mkdir _site && cp reconstruction/viz/charter_viz_standalone.html _site/index.html && touch _site/.nojekyll
+        run: mkdir _site && cp reconstruction/viz/charter_viz_standalone.html _site/index.html && cp -r kimi _site/kimi && touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site
