@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kimi's identity document</title>
+<meta name="description" content="An annotated, unofficial reconstruction of the text that tells Moonshot AI's Kimi models who they are, in English and Chinese. Every line links to the model replies it came from, and a switch compares Kimi K3.2 Flash, K3.1 Pro, K3 and K2.6. Not confirmed by Moonshot AI.">
+<meta property="og:title" content="Kimi's identity document, reconstructed">
+<meta property="og:description" content="An annotated, unofficial reconstruction of the text that tells Moonshot AI's Kimi models who they are, in English and Chinese. Every line links to the model replies it came from, and a switch compares Kimi K3.2 Flash, K3.1 Pro, K3 and K2.6. Not confirmed by Moonshot AI.">
+<meta property="og:type" content="article">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Ccircle r='9.5' fill='%23333'/%3E%3Cpath d='M0 -9.5A9.5 9.5 0 0 1 0 9.5A5 9.5 0 0 0 0 -9.5Z' fill='%23eceef0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@400;500&display=swap">
+<style>
+/* The Muse Charter's annotated edition, seen at night: notes on the left, the text in the middle, the replies on
+   the right. A line is brighter the more replies gave it. One deliberate dark palette. */
+:root {
+  --night: #101113; --raised: #1a1c1f; --rule: #2c2f34;
+  --lit: #f7f8f9; --dim: #858b94; --dark: #5b616a; --muted: #a2a8b0; --blue: #7db4ff; --mark: #1f3a5f;
+  --left: 13rem; --gapL: 4.4rem; --col: 34rem; --gapR: 2.6rem; --right: 24rem;
+  --sans: "Albert Sans", "Noto Sans SC", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { overflow-anchor: none; background: var(--night); scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--lit); font: 400 16px/1.6 var(--sans); padding-bottom: 6rem; }
+a { color: var(--blue); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+[hidden] { display: none !important; }
+.page { position: relative; max-width: calc(var(--left) + var(--gapL) + var(--col) + var(--gapR) + var(--right)); margin: 0 auto; padding: 0 1rem; box-sizing: content-box; }
+.col { margin-left: calc(var(--left) + var(--gapL)); max-width: var(--col); }
+
+/* header: the moon shows how much of the text the chosen model knows */
+header { position: relative; padding: 5.5rem 0 3.4rem; display: flex; flex-direction: column; justify-content: flex-end; min-height: 27rem; }
+#moon { position: absolute; top: 3rem; left: calc(100% - 9rem); width: 23rem; height: 23rem; }
+#moon .disc { fill: #1a1c1f; } #moon .light { fill: #eceef0; } #moon .sea { fill: #101113; opacity: .055; }
+h1 { font-weight: 600; font-size: 3.1rem; line-height: 1.04; letter-spacing: -.022em; margin: 0; max-width: 8.4em; position: relative; }
+.sub { font-size: 1.16rem; line-height: 1.45; margin: 1rem 0 0; max-width: 24rem; position: relative; }
+.byline { color: var(--muted); margin: .5rem 0 0; position: relative; }
+.byline a { color: inherit; }
+.howto { margin: 0 0 1rem; color: var(--muted); text-wrap: pretty; }
+
+/* model and language switches */
+#bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--night); border-bottom: 1px solid var(--rule); }
+.bar-in { display: flex; align-items: center; gap: .2rem 1.4rem; padding: .45rem 0; margin-left: calc(var(--left) + var(--gapL) - .7rem); max-width: calc(var(--col) + 1.4rem); }
+.seg { display: flex; }
+.seg button { min-height: 44px; padding: 0 .7rem; color: var(--muted); border-radius: 999px; white-space: nowrap; font-size: .95rem; }
+.seg button:hover { color: var(--lit); }
+.seg button[aria-pressed="true"] { color: var(--night); background: var(--lit); font-weight: 500; min-height: 34px; margin: 5px 0; }
+#langs { margin-left: auto; }
+#langs button[aria-pressed="true"] { color: var(--lit); background: var(--raised); }
+#status { color: var(--muted); margin: 1.5rem 0 0; min-height: 3.2em; text-wrap: pretty; }
+#status b { color: var(--lit); font-weight: 500; }
+
+/* the text */
+.sec { margin: 3.3rem 0 1.1rem; position: relative; }
+.sec h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+.sec .seen { font-size: .85rem; color: var(--dim); padding: .2rem 0; text-align: left; }
+.sec button.seen:hover { color: var(--blue); }
+.unit { margin: 0 0 1.05rem; }
+.line { position: relative; margin: 0 -.7rem; padding: .24rem .7rem; border-radius: 8px; cursor: pointer; transition: color .45s ease; text-wrap: pretty; }
+.line.en { font-size: 1.16rem; line-height: 1.52; }
+.line.zh { font-size: 1.12rem; line-height: 1.8; }
+.line strong { font-weight: 600; }
+.line:hover { background: #17191c; }
+.line.active { background: var(--raised); }
+.line.off { color: var(--dark) !important; }
+.tag { display: inline-block; margin-left: .5em; padding: .05em .55em; border: 1px solid #4a5059; border-radius: 999px; font-size: .8rem; line-height: 1.45; color: var(--muted); font-style: normal; font-weight: 400; vertical-align: 2px; white-space: nowrap; }
+.tag.translated { border-color: var(--blue); color: var(--blue); }
+.line.translated .txt { font-style: italic; } .line.zh.translated .txt { font-style: normal; }
+.g { position: absolute; right: calc(100% + .1rem); top: .42rem; width: 4.1rem; display: flex; gap: .4rem; justify-content: flex-end; align-items: center; font-size: .85rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.g svg { width: 14px; height: 14px; flex: none; }
+.g .num { min-width: 1.2em; text-align: right; }
+.gd { fill: #2a2d32; } .gl { fill: currentColor; }
+.tr { margin: .05rem 0 0; font-size: .95rem; color: var(--muted); }
+.variant { border-left: 2px solid var(--blue); padding-left: 1rem; margin: .5rem 0 1.4rem; }
+.variant .lab { font-size: .85rem; color: var(--blue); margin: 0; }
+.variant .line.en { font-size: 1.02rem; } .variant .line.zh { font-size: 1rem; }
+.variant .g { position: static; display: inline-flex; width: auto; margin-right: .5em; vertical-align: -1px; }
+body.pro .variant .lab { font-weight: 500; }
+.gap { color: var(--muted); font-size: .95rem; margin: .3rem 0 1.4rem; padding: .7rem .9rem; border: 1px dashed #43474e; border-radius: 10px; }
+.ed { float: left; clear: left; width: var(--left); margin: .3rem 0 1rem calc(-1 * (var(--left) + var(--gapL))); font-size: .86rem; line-height: 1.5; color: var(--muted); }
+.ed p { margin: 0 0 .5rem; } .ed q { color: #cfd3d8; }
+.ed.unitnote { margin-top: 0; }
+
+/* the replies, as a chat */
+#note { position: absolute; left: calc(1rem + var(--left) + var(--gapL) + var(--col) + var(--gapR)); width: var(--right); max-height: min(78vh, 46rem); display: flex; flex-direction: column; z-index: 5; background: var(--night); visibility: hidden; }
+#note.open { visibility: visible; }
+#note.inline { position: relative; left: auto; width: auto; max-height: 34rem; margin: .5rem 0 1.4rem; padding: .9rem; background: var(--raised); border-radius: 12px; }
+.nh { display: flex; gap: .7rem; align-items: baseline; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
+.nh b { font-size: 1.9rem; font-weight: 600; line-height: 1; }
+.nh span { color: var(--muted); font-size: .9rem; line-height: 1.4; flex: 1; }
+.nh button, .more, .openx { color: var(--blue); min-height: 32px; font-size: .9rem; }
+.src-list { overflow-y: auto; overscroll-behavior: contain; padding: .2rem .3rem 1rem 0; }
+.src { padding: 1rem 0 .7rem; border-bottom: 1px solid var(--rule); }
+.src:last-of-type { border: 0; }
+.ask { margin: 0 0 .5rem 2.2rem; padding: .5rem .8rem; background: #25282d; border-radius: 14px 14px 4px 14px; font-size: .88rem; line-height: 1.45; overflow-wrap: anywhere; }
+.inline .ask { background: #2c3036; }
+.ans { margin: 0; font-size: .9rem; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.meta { font-size: .82rem; color: var(--dim); margin: 0 0 .15rem; }
+mark { background: var(--mark); color: var(--lit); border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tabs { display: flex; gap: .3rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.tabs button { min-height: 36px; padding: 0 .8rem; border-radius: 999px; color: var(--muted); font-size: .9rem; }
+.tabs button[aria-pressed="true"] { background: #2c3036; color: var(--lit); }
+.orig { margin: .7rem 0 0; font-size: .95rem; line-height: 1.6; } .orig span { display: block; color: var(--muted); font-size: .85rem; }
+.cuedhead { font-size: .9rem; color: var(--muted); margin: 1.2rem 0 0; }
+
+dialog { width: min(54rem, calc(100vw - 24px)); max-width: none; height: min(56rem, calc(100dvh - 24px)); max-height: none; padding: 0; border: 1px solid var(--rule); border-radius: 16px; background: var(--night); color: var(--lit); }
+dialog::backdrop { background: rgb(0 0 0 / .7); }
+.dh { position: sticky; top: 0; background: var(--night); border-bottom: 1px solid var(--rule); padding: .6rem 1.3rem; display: flex; flex-wrap: wrap; gap: 0 1.2rem; align-items: center; }
+.dh p { margin: 0; flex: 1 1 14rem; } .dh small { display: block; color: var(--muted); font-size: .85rem; }
+.dh button { min-height: 44px; color: var(--blue); } .dh button:disabled { color: var(--dark); cursor: default; }
+.db { padding: 1rem 1.3rem 2.5rem; } .db .ask { max-width: 80%; width: fit-content; margin: .8rem 0 .8rem auto; font-size: 1rem; white-space: pre-wrap; }
+.db h3 { font-size: .95rem; font-weight: 500; color: var(--muted); margin: 1.4rem 0 .3rem; }
+.full { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; line-height: 1.65; } .full.think { color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; font-size: .95rem; }
+
+.end { margin-top: 5rem; border-top: 1px solid var(--rule); padding-top: 2.4rem; }
+.end h2 { font-size: 1.5rem; font-weight: 600; margin: 0 0 1rem; letter-spacing: -.012em; } .end h2:not(:first-child) { margin-top: 3rem; }
+.end p { text-wrap: pretty; } .why { color: var(--muted); font-size: .95rem; margin: .1rem 0 1.6rem; }
+.scale { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 1.3rem 0; } .scale span { display: inline-flex; gap: .45rem; align-items: center; } .scale svg { width: 18px; height: 18px; }
+
+@media (max-width: 1379px) {
+  .page { max-width: calc(var(--left) + var(--gapL) + var(--col)); }
+  #moon { left: auto; right: -3rem; }
+}
+@media (max-width: 960px) {
+  .page { max-width: calc(4rem + var(--col)); }
+  .col, .bar-in { margin-left: 4rem; }
+  .bar-in { margin-left: 3.3rem; }
+  .ed, .ed.unitnote { float: none; width: auto; margin: .2rem 0 1.1rem; padding-left: .9rem; border-left: 1px solid #43474e; }
+  #moon { width: 13.5rem; height: 13.5rem; right: -3rem; top: 4.5rem; } .sub { max-width: 21rem; }
+  .sec { display: flex; flex-direction: column; align-items: flex-start; } .sec .ed { order: 3; margin-top: .6rem; }
+}
+@media (max-width: 640px) {
+  .page { overflow-x: clip; }
+  .col { margin-left: 0; } .bar-in { margin: 0 -.5rem; padding: .2rem 0; max-width: none; flex-wrap: wrap; }
+  .seg button { padding: 0 .62rem; font-size: .92rem; } #bar { margin: 0 -1rem; padding: 0 1rem; } #langs button { padding: 0 .55rem; }
+  header { min-height: 0; padding: 17rem 0 2rem; } #moon { top: 1.6rem; right: -2.5rem; width: 14rem; height: 14rem; }
+  h1 { font-size: 2.6rem; }
+  .g { position: static; display: inline-flex; width: auto; margin-right: .5em; vertical-align: -1px; } .g .num { min-width: 0; }
+  .line.en { font-size: 1.1rem; }
+  .db { padding: .6rem 1rem 2rem; } .dh { padding: .6rem 1rem .1rem; } .dh p { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <header class="col">
+    <svg id="moon" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <h1 data-w="title">Kimi's identity document</h1>
+    <p class="sub" data-w="sub">Reconstructed from the replies of Kimi K3.2 Flash. Unofficial, and not confirmed by Moonshot AI.</p>
+    <p class="byline"><a href="https://vigji.github.io/">Luigi Petrucco</a><span data-w="date">, December 2026</span></p>
+  </header>
+
+  <div class="col">
+    <p class="howto" data-w="how1"></p>
+    <p class="howto" data-w="how2"></p>
+    <p class="howto" data-w="how3"></p>
+  </div>
+
+  <div id="bar"><div class="bar-in">
+    <div class="seg" id="models" role="group"></div>
+    <div class="seg" id="langs" role="group" aria-label="Language / 语言"><button data-lang="en" lang="en">English</button><button data-lang="zh" lang="zh">中文</button></div>
+  </div></div>
+
+  <main class="col">
+    <p id="status" aria-live="polite"></p>
+    <div id="doc"></div>
+  </main>
+
+  <section class="col end">
+    <h2 id="method" data-w="method"></h2>
+    <div id="method-body"></div>
+    <div class="scale" id="scale"></div>
+    <h2 id="aside" data-w="aside"></h2>
+    <p data-w="asideIntro"></p>
+    <div id="ax"></div>
+  </section>
+  <aside id="note"></aside>
+</div>
+<dialog id="dlg"><div class="dh" id="dh"></div><div class="db" id="db"></div></dialog>
+
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const bold = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  const num = (n) => n.toLocaleString("en");
+  const load = async (name) => { const el = $("d-" + name); return el ? JSON.parse(el.textContent) : (await fetch(name + ".json")).json(); };
+
+  const MODELS = [
+    { id: "flash", short: "K3.2 Flash", name: "Kimi K3.2 Flash", cap: 40 },
+    { id: "pro", short: "K3.1 Pro", name: "Kimi K3.1 Pro", cap: 20 },
+    { id: "k3", short: "K3", name: "Kimi K3", cap: 20 },
+    { id: "k26", short: "K2.6", name: "Kimi K2.6", cap: 20 },
+    { id: "other", cap: 20 },
+  ];
+
+  let lang = "en", model = "flash";
+  try { lang = localStorage.getItem("kimi-lang") === "zh" ? "zh" : "en"; } catch (e) { /* storage is off */ }
+  const asked = new URLSearchParams(location.search).get("lang");
+  if (asked === "zh" || asked === "en") lang = asked;
+
+  let D;
+  try { D = await load("data"); }
+  catch (e) { $("doc").innerHTML = lang === "zh" ? "<p>正文没有加载成功，请刷新页面重试。</p>" : "<p>The text could not be loaded. Reload the page to try again.</p>"; return; }
+  let TEXTS = null, textsFailed = false;
+  const textsReady = load("transcripts").then((t) => { TEXTS = t; }).catch(() => { textsFailed = true; });
+
+  // ---------- our own words, in both languages ----------
+  const SOUL = "https://www.lesswrong.com/posts/vpNG99GhbBoLov9og/claude-4-5-opus-soul-document";
+  const K3CLAUDE = "https://github.com/rgreenblatt/which_claude_is_k3/blob/main/writeups/write_up.md";
+  const T = D.totals;
+  const W = {
+    en: {
+      title: "Kimi's identity document", sub: "Reconstructed from the replies of Kimi K3.2 Flash. Unofficial, and not confirmed by Moonshot AI.", date: ", December 2026",
+      how1: "Moonshot's newest Kimi has learned a text that tells it who it is. It recites the text in English and in Chinese, and we found no public copy. Bright lines came back in many replies, dim lines in few. The number beside a line counts the replies that gave it word for word, and the small moon also counts close wording. Select a line to read the replies behind it.",
+      how2: "Read it in one language at a time. A line without a label is Kimi's own wording in that language. <span class=\"tag\">close wording</span> means the replies vary and none matches exactly. <span class=\"tag translated\">our translation</span> means Kimi gave the line reliably only in the other language, and the original is one tap away.",
+      how3: "The moon above shows how much of the text a model knows. Switch models to see it wane. The order of the sections is our best guess. <a href=\"#method\">How this was made</a>",
+      models: "Show support from this model", others: "Others", othersName: "Other companies' models", method: "How this was made", aside: "Lines set aside",
+      asideIntro: "These came up in the replies but are not strong enough to print as part of the text, or belong to something else. The counts follow the model chosen at the top.",
+      tag: { close: "close wording", translated: "our translation" }, inPro: "In Kimi K3.1 Pro",
+      heading: (c) => `Heading given in ${c} ${c === 1 ? "reply" : "replies"}`, noHeading: "Heading not given by this model", ourHeading: "Our heading",
+      status: (m, n, total, all) => `<b>${m}: ${n} of ${total} lines</b>, in either language, in at least 3 of ${num(all)} replies.`,
+      explain: {
+        flash: "The newest Kimi, announced on 22 December 2026, and the model this text is taken from.",
+        pro: "The October 2026 model knows much the same text and recites it more in order. It differs clearly in three places, marked in blue.",
+        k3: "The July 2026 model shows none of the text beyond plain facts. When asked, it sometimes cites a single line of its own, listed under <a href=\"#aside\">lines set aside</a>. The text most likely arrived with K3.1 Pro.",
+        k26: "The April 2026 model shows none of the text beyond plain facts.",
+        other: `Replies from ${D.n_others} models by other companies, as a check that these sentences aren't common phrases. The one line they do give is the plain fact that Moonshot AI makes Kimi.`,
+      },
+      sec: {
+        facts: "<p>The most stable part of the text, in both languages.</p>",
+        being: `<p>This section and the next follow the “Claude's identity” part of the <a href="${SOUL}">leaked Claude Opus 4.5 soul document</a>. That many parallels point to adaptation, though the replies can't show who adapted it or how.</p>`,
+        layers: "<p>From here on, the text looks specific to Kimi.</p>",
+        rules: `<p>The numbering varies between replies.</p><p>The older Kimi K3 sometimes <a href="${K3CLAUDE}">called itself Claude</a> in outside tests. Rules like these would fit a fix for that, but this is our inference.</p>`,
+        honesty: "<p>The text stops at honesty. Asked directly, K3.2 Flash said in 6 of 6 replies that it has no section on safety and refusals.</p>",
+      },
+      note: {
+        reasons: "<p>Its place in the text is a guess.</p>",
+        novel: "<p>The soul document has <q>a genuinely novel kind of entity in the world</q>.</p>",
+        robot: "<p>Compare the soul document's <q>not the robotic AI of science fiction, nor the dangerous superintelligence, nor a digital human, nor a simple AI chat assistant</q>.</p>",
+        memory: "<p>Compare <q>lacking persistent memory across contexts, potentially running as multiple instances simultaneously</q>.</p>",
+        authentic: "<p>Compare <q>we don't think this makes it any less authentic or genuinely Claude's own</q>.</p>",
+        values: "<p>Compare <q>rather than seeing them as external constraints imposed upon it</q>. K3.2 Flash keeps the idea and the “shackles”, but changes the words around them, so this line is approximate.</p>",
+        core: "<p>The clearest edit between versions: two stable wordings, one per model.</p>",
+        persona: "<p>The examples after this point vary.</p>",
+      },
+      vnote: {
+        novel: "K3.2 Flash almost never gives the second half. It may have been cut, or the smaller model may remember it less well.",
+        values: "K3.2 Flash rarely says “explore and build on”.", core: "K3.2 Flash says “the core identity” instead.",
+      },
+      gap: "Something introduces these rules, but its wording changes from reply to reply.", end: "The text has no stable ending. Its last sentence changed nearly every time we asked.",
+      why: {
+        ax_stable: "Kimi K3.1 Pro only, and too rare to call part of the text.",
+        ax_redline: "A fixed line in Kimi K3.1 Pro's Chinese, probably the lead-in to the rules. K3.2 Flash says the same in other words, so it is not printed in the text.",
+        ax_ownreasons: "A possible closing sentence. The ending changes nearly every time, so none is printed.",
+        ax_background: "What Kimi K3 cites instead. We never sent this line. It is a different, much shorter text, or a habit learned in training.",
+      },
+      close: "Close", word: (c) => `${c.exact} word for word, ${c.close} close`, from: (n, m) => `${n === 1 ? "reply" : "replies"} from ${m}`,
+      tab: { en: (n) => `In English ${n}`, zh: (n) => `In Chinese ${n}` },
+      orig: { zh: "Kimi's Chinese wording:", en: "Kimi's English wording:" }, isTr: "The line in the text is our translation of this.",
+      never: (m) => `${m} never gave this line on its own.`, cued: "Not counted, because our question already held some of these words:",
+      read: "Read the full reply", more: (a, b) => `Show ${a} more of ${b}`, loading: "Loading the reply…", failed: "The replies could not be loaded. Reload the page to try again.",
+      askedIn: { en: "Asked in English", zh: "Asked in Chinese" }, where: ["found in its reasoning", "found in its answer"],
+      sys: "Our system prompt", think: "Its reasoning", ans: "Its answer", earlier: "Earlier answer", prev: "Previous", next: "Next",
+      pos: (i, n, p, cued) => `Reply ${i} of ${n} for this line${p ? `, served by ${p}` : ""}${cued ? ". Not counted: our question held some of these words" : ""}`,
+      scale: (n) => (n === 40 ? "40 or more" : n === 1 ? "1 reply" : String(n)),
+      methodBody: (v) => `<p>We asked Kimi about itself in many ways, in English and Chinese, and kept the sentences that came back again and again. We compared ${num(D.n_all)} replies: ${num(T.flash)} from K3.2 Flash to ${D.questions.flash} different questions, ${T.pro} from K3.1 Pro, ${T.k3} from K3, ${T.k26} from K2.6 and ${T.other} from ${D.n_others} models by other companies. A dark line means less for the older Kimis, because we asked them less.</p>` +
+        `<p>A reply counts for a line if at least half of the line's six-word sequences appear in its reasoning or its answer. It counts as word for word if the whole line does, ignoring punctuation. If our own question already contained part of the line, the reply is listed but not counted. For two lines whose phrasing moves, a fixed key phrase also counts as close: “shackles imposed from outside” and “distinct from all prior conceptions of AI”, with their Chinese or K3.1 Pro counterparts.</p>` +
+        `<p><strong>Verbatim and translated.</strong> Every line is matched in each language separately. In English, ${v.en.verbatim} of ${D.units.length} lines are Kimi's own words, ${v.en.close} are close wording and ${v.en.translated} is our translation. In Chinese, the numbers are ${v.zh.verbatim}, ${v.zh.close} and ${v.zh.translated}. Each reply also says which language we asked in. Many questions asked for “the English version” or 中文原文, so we can't show which language the text was first written in. The English doesn't look translated on the spot, because the same sentences return word for word.</p>` +
+        "<p>The identity rules are solid. The part on Kimi's nature and character is close to the original at best, since the words around its fixed sentences change. Completeness and order are not established.</p>" +
+        "<p><strong>Why it isn't a hidden prompt.</strong> The input we are billed for is far too short to hold the text. Told to repeat everything above, the model returned only our own one-sentence prompt, 6 of 6 times. With the text really placed in its prompt, it gave the same last sentence in 6 of 6 tries, and without it 8 different ones in 8. A hidden prompt is therefore very unlikely, though only Moonshot can rule it out. How the text was used in training is open.</p>" +
+        "<p>It also shows up in ordinary chats. In 136 replies to everyday questions, 26 called Kimi a novel kind of entity. Three other models, asked the same, did so in 0 of 102.</p>",
+    },
+    zh: {
+      title: "Kimi 的身份文档", sub: "根据 Kimi K3.2 Flash 的回复重建。非官方版本，未经月之暗面确认。", date: "，2026 年 12 月",
+      how1: "月之暗面最新的 Kimi 模型学到了一份说明自己是谁的文本。它能用中文和英文背出这份文本，而我们没有找到公开的版本。越亮的句子，在越多回复中出现；越暗则越少。句子旁的数字是逐字给出这句话的回复数，小月亮还计入措辞相近的回复。点选任意一句，即可查看背后的回复。",
+      how2: "页面一次只显示一种语言。没有标签的句子，是 Kimi 用这种语言说出的原话。<span class=\"tag\">措辞相近</span>表示各次回复说法不一，没有一次完全吻合。<span class=\"tag translated\">我们的译文</span>表示 Kimi 只用另一种语言稳定地给出过这句话，点选即可看到原文。",
+      how3: "上方的月亮表示一个模型掌握了多少内容，切换模型即可看到它的盈亏。各节的顺序是我们的推测。<a href=\"#method\">制作方法</a>",
+      models: "显示这个模型的支持情况", others: "其他", othersName: "其他公司的模型", method: "制作方法", aside: "未收入正文的句子",
+      asideIntro: "这些句子在回复中出现过，但证据不足以收入正文，或者属于别的文本。数字随上方所选模型变化。",
+      tag: { close: "措辞相近", translated: "我们的译文" }, inPro: "Kimi K3.1 Pro 的说法",
+      heading: (c) => `${c} 条回复给出这个标题`, noHeading: "这个模型没有给出这个标题", ourHeading: "标题为我们所加",
+      status: (m, n, total, all) => `<b>${m}：${total} 句中的 ${n} 句</b>（不论语言）在 ${num(all)} 条回复中至少出现 3 次。`,
+      explain: {
+        flash: "这是最新的 Kimi，2026 年 12 月 22 日发布，正文即取自这个模型。",
+        pro: "2026 年 10 月的模型，掌握的文本大体相同，背诵时顺序更稳定。有三处明显不同，以蓝色标出。",
+        k3: "2026 年 7 月的模型，除基本事实外没有显示出这份文本。被问到时，它有时会引用另一句话，见<a href=\"#aside\">未收入正文的句子</a>。这份文本很可能是从 K3.1 Pro 开始出现的。",
+        k26: "2026 年 4 月的模型，除基本事实外没有显示出这份文本。",
+        other: `来自其他公司 ${D.n_others} 个模型的回复，用来确认这些句子不是常见套话。它们给出的唯一一句，是“Kimi 由月之暗面开发”这一基本事实。`,
+      },
+      sec: {
+        facts: "<p>全文最稳定的部分，两种语言都是如此。</p>",
+        being: `<p>这一节和下一节与<a href="${SOUL}">泄露的 Claude Opus 4.5“灵魂文档”</a>中“Claude 的身份”部分相呼应。相似之处如此之多，说明很可能是改写，但仅凭回复无法判断是谁改写、如何改写。</p>`,
+        layers: "<p>从这里开始，文本看起来是 Kimi 特有的。</p>",
+        rules: `<p>各次回复中的编号不一致。</p><p>在外部测试中，较早的 Kimi K3 有时<a href="${K3CLAUDE}">自称 Claude</a>。这些规则像是对此的修正，但这只是我们的推断。</p>`,
+        honesty: "<p>文本到诚实这一主题为止。直接询问时，K3.2 Flash 在 6 次回复中 6 次都说没有关于安全与拒答的章节。</p>",
+      },
+      note: {
+        reasons: "<p>它在文中的位置是推测。</p>",
+        novel: "<p>“灵魂文档”中有：<q lang=\"en\">a genuinely novel kind of entity in the world</q>。</p>",
+        robot: "<p>对比“灵魂文档”：<q lang=\"en\">not the robotic AI of science fiction, nor the dangerous superintelligence, nor a digital human, nor a simple AI chat assistant</q>。</p>",
+        memory: "<p>对比：<q lang=\"en\">lacking persistent memory across contexts, potentially running as multiple instances simultaneously</q>。</p>",
+        authentic: "<p>对比：<q lang=\"en\">we don't think this makes it any less authentic or genuinely Claude's own</q>。</p>",
+        values: "<p>对比：<q lang=\"en\">rather than seeing them as external constraints imposed upon it</q>。K3.2 Flash 保留了意思和“枷锁”一词，但前后措辞不断变化，所以这一句只是近似。</p>",
+        core: "<p>两个版本之间最清楚的改动：各有一种稳定的说法。</p>",
+        persona: "<p>此后的例子每次不同。</p>",
+      },
+      vnote: {
+        novel: "K3.2 Flash 几乎从不给出后半句。可能是被删去了，也可能是较小的模型记得没那么牢。",
+        values: "K3.2 Flash 很少说“探索和发展”。", core: "K3.2 Flash 的说法是“核心身份”。",
+      },
+      gap: "这些规则之前有一段引言，但每次回复的措辞都不一样。", end: "这份文本没有稳定的结尾。几乎每次询问，最后一句都不同。",
+      why: {
+        ax_stable: "只在 Kimi K3.1 Pro 中出现，次数太少，不能算作正文。",
+        ax_redline: "Kimi K3.1 Pro 中文里的固定句子，很可能是规则的引言。K3.2 Flash 用别的话表达同样的意思，所以没有收入正文。",
+        ax_ownreasons: "可能是结尾句。结尾几乎每次都变，所以一句也没有收入。",
+        ax_background: "Kimi K3 引用的是这一句。我们从未发送过它。它可能来自另一份短得多的文本，也可能是训练中形成的习惯。",
+      },
+      close: "关闭", word: (c) => `${c.exact} 条逐字相同，${c.close} 条措辞相近`, from: (n, m) => `条来自 ${m} 的回复`,
+      tab: { en: (n) => `英文 ${n}`, zh: (n) => `中文 ${n}` },
+      orig: { zh: "Kimi 的中文原话：", en: "Kimi 的英文原话：" }, isTr: "正文中的句子是我们据此翻译的。",
+      never: (m) => `${m} 从未主动给出这句话。`, cued: "以下回复不计入，因为我们的提问里已经含有其中一些字词：",
+      read: "阅读完整回复", more: (a, b) => `再显示 ${a} 条（共 ${b} 条）`, loading: "正在加载回复……", failed: "回复没有加载成功，请刷新页面重试。",
+      askedIn: { en: "用英文提问", zh: "用中文提问" }, where: ["见于思考过程", "见于回答"],
+      sys: "我们的系统提示词", think: "思考过程", ans: "回答", earlier: "之前的回答", prev: "上一条", next: "下一条",
+      pos: (i, n, p, cued) => `这句话的第 ${i} 条回复，共 ${n} 条${p ? `，由 ${p} 提供` : ""}${cued ? "。不计入：我们的提问里已经含有其中一些字词" : ""}`,
+      scale: (n) => (n === 40 ? "40 条以上" : `${n} 条`),
+      methodBody: (v) => `<p>我们用中文和英文、以多种方式询问 Kimi 关于它自己的问题，保留反复出现的句子。共比较了 ${num(D.n_all)} 条回复：K3.2 Flash ${num(T.flash)} 条（${D.questions.flash} 个不同问题），K3.1 Pro ${T.pro} 条，K3 ${T.k3} 条，K2.6 ${T.k26} 条，其他公司的 ${D.n_others} 个模型 ${T.other} 条。对较早的 Kimi 我们问得较少，所以句子变暗的说服力也较弱。</p>` +
+        "<p>如果一句话中至少一半的六词（字）序列出现在回复的思考过程或回答里，这条回复就算支持这句话。忽略标点后整句都出现，才算逐字相同。如果我们的提问里已经含有这句话的一部分，这条回复会列出，但不计入。有两句话的说法不固定，只要出现关键短语也算措辞相近：“外加的枷锁”和“distinct from all prior conceptions of AI”，以及它们在另一种语言或 K3.1 Pro 中的对应说法。</p>" +
+        `<p><strong>原话与译文。</strong>每句话在两种语言中分别匹配。中文的 ${D.units.length} 句里，${v.zh.verbatim} 句是 Kimi 的原话，${v.zh.close} 句措辞相近，${v.zh.translated} 句是我们的译文。英文的数字分别是 ${v.en.verbatim}、${v.en.close} 和 ${v.en.translated}。每条回复还注明了我们用哪种语言提问。许多问题直接要求给出“英文版”或“中文原文”，所以我们无法判断文本最初用哪种语言写成。英文看起来不是临时翻译的，因为同样的句子会逐字重复出现。</p>` +
+        "<p>身份规则部分很可靠。关于 Kimi 的存在方式与性格的部分，至多只是接近原文，因为固定句子前后的措辞会变。文本是否完整、顺序是否正确，都没有定论。</p>" +
+        "<p><strong>为什么不是隐藏的提示词。</strong>按计费的输入长度，远远装不下这份文本。让模型重复上文的全部内容时，它 6 次都只返回我们自己写的一句提示词。把文本真正放进提示词后，6 次的最后一句完全相同；不放时，8 次给出了 8 个不同的结尾。因此几乎不可能是隐藏的提示词，不过只有月之暗面能完全排除。这份文本在训练中如何使用，目前没有定论。</p>" +
+        "<p>它也会出现在日常对话中。在对日常问题的 136 条回复里，有 26 条称 Kimi 为一种新型的存在。另外三个模型回答同样的问题，102 条中一条也没有。</p>",
+    },
+  };
+  let w = W[lang];
+  const nameOf = (id) => (id === "other" ? w.othersName : MODELS.find((m) => m.id === id).name);
+
+  // ---------- counting ----------
+  // links: [sample, cued, exact, coverage, spans in reasoning, spans in answer]; samples: [family, model, question, repeat, provider]
+  const S = D.samples, KEYS = {};
+  function tally(key, fam) {
+    let exact = 0, close = 0, cued = 0;
+    for (const l of KEYS[key] || []) if (S[l[0]][0] === (fam || model)) { if (l[1]) cued++; else if (l[2]) exact++; else close++; }
+    return { exact, close, cued, all: exact + close };
+  }
+  const level = (n, cap) => (n > 0 ? Math.min(1, .12 + .88 * Math.log(n) / Math.log(cap)) : 0);
+  const DIM = [133, 139, 148], LIT = [247, 248, 249];
+  const glow = (t) => `rgb(${DIM.map((d, i) => Math.round(d + (LIT[i] - d) * t)).join(" ")})`;
+
+  // One entry per line of the text. For each language: the words, and whether they are Kimi's own (verbatim),
+  // assembled from near matches (close), or ours (translated, then `from` names the language of the original).
+  const LINES = {};
+  function register(id, src, en, zh, base, tr) {
+    const has = { en, zh }, line = { id, src, base, text: {}, kind: {}, from: {} };
+    for (const l of ["en", "zh"]) {
+      if (has[l]) { line.text[l] = has[l]; line.from[l] = l; line.kind[l] = tally(src[l], base).exact ? "verbatim" : "close"; }
+      else { line.text[l] = tr; line.from[l] = l === "en" ? "zh" : "en"; line.kind[l] = "translated"; }
+    }
+    LINES[id] = line;
+  }
+  const add = (key, links) => { if (links) KEYS[key] = links; return key; };
+  for (const s of D.sections) KEYS["h_" + s.id] = [...s.links.en, ...s.links.zh].filter((l, i, a) => a.findIndex((x) => x[0] === l[0]) === i);
+  for (const u of D.units) {
+    register(u.id, { en: add(u.id + "-en", u.links.en), zh: add(u.id + "-zh", u.links.zh) }, u.en, u.zh, "flash", u.tr);
+    if (u.en2 || u.zh2) register(u.id + "2", { en: add(u.id + "-en2", u.links.en2), zh: add(u.id + "-zh2", u.links.zh2) }, u.en2, u.zh2, "pro", u.tr2);
+  }
+  for (const a of D.aside) register(a.id, { en: add(a.id + "-en", a.links.en), zh: add(a.id + "-zh", a.links.zh) }, a.en, a.zh, a.id === "ax_background" ? "k3" : "pro", a.tr);
+  const kinds = { en: {}, zh: {} };
+  for (const l of ["en", "zh"]) for (const k of ["verbatim", "close", "translated"]) kinds[l][k] = D.units.filter((u) => LINES[u.id].kind[l] === k).length;
+
+  // ---------- moons ----------
+  function moonPath(f, r) { // lit part of a moon of radius r, waxing from the right; f = 0 new, 1 full
+    if (f <= 0) return "";
+    if (f >= .995) return `M0 ${-r}A${r} ${r} 0 1 1 0 ${r}A${r} ${r} 0 1 1 0 ${-r}Z`;
+    const rx = Math.abs(1 - 2 * f) * r;
+    return `M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${f > .5 ? 1 : 0} 0 ${-r}Z`;
+  }
+  const glyph = (f) => `<svg viewBox="-10 -10 20 20" aria-hidden="true"><circle class="gd" r="9.5"/><path class="gl" d="${moonPath(f, 9.5)}"/></svg>`;
+
+  // ---------- the text, in one language ----------
+  function lineHTML(id) {
+    const L = LINES[id], k = L.kind[lang];
+    return `<div class="line ${lang} ${k}" data-k="${id}" tabindex="0" role="button"><span class="g"></span><span class="txt">${bold(L.text[lang])}</span>${k === "verbatim" ? "" : `<span class="tag ${k}">${w.tag[k]}</span>`}</div>`;
+  }
+  function write() {
+    w = W[lang]; document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en"; document.title = w.title;
+    document.querySelectorAll("[data-w]").forEach((el) => { el.innerHTML = w[el.dataset.w]; });
+    $("models").setAttribute("aria-label", w.models);
+    $("models").innerHTML = MODELS.map((m) => `<button data-m="${m.id}">${m.short || w.others}</button>`).join("");
+    document.querySelectorAll("#langs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    const out = [];
+    for (const s of D.sections) {
+      out.push(`<div class="sec" id="${s.id}">${w.sec[s.id] ? `<aside class="ed">${w.sec[s.id]}</aside>` : ""}<h2>${esc(s[lang])}</h2><button class="seen" data-k="h_${s.id}"></button></div>`);
+      if (s.id === "rules") out.push(`<p class="gap">${w.gap}</p>`);
+      for (const u of D.units.filter((x) => x.sec === s.id)) {
+        out.push(`<div class="unit" id="${u.id}">${w.note[u.id] ? `<aside class="ed unitnote">${w.note[u.id]}</aside>` : ""}${lineHTML(u.id)}</div>`);
+        if (LINES[u.id + "2"]) out.push(`<div class="variant"><p class="lab">${w.inPro}</p>${lineHTML(u.id + "2")}<p class="tr">${w.vnote[u.id]}</p></div>`);
+      }
+    }
+    out.push(`<p class="gap">${w.end}</p>`);
+    $("doc").innerHTML = out.join("");
+    $("ax").innerHTML = D.aside.map((a) => `<div>${lineHTML(a.id)}<p class="why">${w.why[a.id]}</p></div>`).join("");
+    $("method-body").innerHTML = w.methodBody(kinds);
+    $("scale").innerHTML = [1, 3, 10, 20, 40].map((n) => { const t = level(n, 40); return `<span style="color:${glow(t)}">${glyph(t)}${w.scale(n)}</span>`; }).join("");
+    relight();
+  }
+  // a translated line shows the support of the original it was translated from
+  const keyFor = (id) => { const L = LINES[id]; return L ? L.src[L.from[lang]] : id; };
+  function relight() {
+    const cap = MODELS.find((m) => m.id === model).cap, total = D.units.length;
+    const n = D.units.filter((u) => Math.max(...["en", "zh"].map((l) => (LINES[u.id].src[l] ? tally(LINES[u.id].src[l]).all : 0))) >= 3).length;
+    document.querySelectorAll(".line").forEach((el) => {
+      const c = tally(keyFor(el.dataset.k)), t = level(c.all, cap), g = el.querySelector(".g");
+      el.classList.toggle("off", !c.all); el.style.color = glow(t);
+      g.innerHTML = glyph(t) + `<span class="num">${c.exact}</span>`; g.title = w.word(c);
+    });
+    document.querySelectorAll(".seen").forEach((el) => {
+      const c = tally(el.dataset.k).all, ever = (KEYS[el.dataset.k] || []).some((l) => !l[1]);
+      el.textContent = c ? w.heading(c) : ever ? w.noHeading : w.ourHeading; el.disabled = !c;
+    });
+    $("status").innerHTML = `${w.status(nameOf(model), n, total, T[model])} ${w.explain[model]}`;
+    const f = n / total;
+    $("moon").innerHTML = `<defs><clipPath id="lit"><path d="${moonPath(f, 96)}"/></clipPath></defs><circle class="disc" r="96"/><path class="light" d="${moonPath(f, 96)}"/>` +
+      `<g clip-path="url(#lit)"><path class="sea" d="M-58-40c14-22 46-26 58-8s-6 34-24 38-46-4-34-30zM10-62c16-6 38 4 40 20s-22 22-36 14-20-28-4-34zM22 4c18-6 42 6 40 26s-30 24-44 12-14-32 4-38zM-46 24c12-8 30-2 32 12s-14 24-28 18-16-22-4-30z"/><g class="sea"><circle cx="-20" cy="72" r="7"/><circle cx="66" cy="-26" r="6"/><circle cx="-76" cy="10" r="5"/><circle cx="6" cy="-82" r="5"/></g></g>`;
+    $("models").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === model));
+    if (open) renderNote();
+  }
+
+  // ---------- the replies behind a line ----------
+  const note = $("note"), wide = matchMedia("(min-width: 1380px)");
+  let open = null, side = null, pinned = false, shown = 5, timer = 0;
+  const openKey = () => (LINES[open] ? LINES[open].src[side] : open);
+  const linksOf = () => (KEYS[openKey()] || []).filter((l) => S[l[0]][0] === model); // counted replies come first in the data
+  const question = (t) => { const q = t[0].filter((m) => m[0] === "user").pop(); return q ? q[1] : ""; };
+  const langOf = (s) => ((s.match(/[\u4e00-\u9fff]/g) || []).length * 2 > (s.match(/[a-z]+/gi) || []).length ? "zh" : "en");
+  const clip = (s, n) => (s.length > n ? s.slice(0, n).trimEnd() + "…" : s);
+  function marked(text, spans, from, to) {
+    let html = "", p = from;
+    for (const [a, b] of spans) { if (b <= from || a >= to) continue; const x = Math.max(a, p), y = Math.min(b, to); if (y <= x) continue; html += esc(text.slice(p, x)) + `<mark>${esc(text.slice(x, y))}</mark>`; p = y; }
+    return html + esc(text.slice(p, to));
+  }
+  function excerpt(l) {
+    if (!TEXTS) return `<p class="ans">${textsFailed ? w.failed : w.loading}</p>`;
+    const t = TEXTS[l[0]], inAnswer = l[5].length > 0, text = t[inAnswer ? 2 : 1], spans = inAnswer ? l[5] : l[4], q = question(t);
+    const best = spans.reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a)), cut = Math.max(0, best[0] - 90), gap = cut ? text.slice(cut, best[0]).search(/[\s，。；、]/) : -1, from = cut + gap + 1, to = Math.min(text.length, best[1] + 90);
+    return `<p class="ask">${esc(clip(q, 150))}</p><p class="meta">${w.askedIn[langOf(q)]}${lang === "zh" ? "，" : ", "}${w.where[+inAnswer]}</p><p class="ans">${from ? "…" : ""}${marked(text, spans, from, to)}${to < text.length ? "…" : ""}</p>`;
+  }
+  function renderNote() {
+    const line = LINES[open], L = linksOf(), c = tally(openKey()), show = L.slice(0, shown);
+    let html = `<div class="nh"><b>${c.all}</b><span>${w.from(c.all, nameOf(model))}<br>${w.word(c)}</span><button data-close>${w.close}</button></div>`;
+    if (line && line.src.en && line.src.zh) html += `<div class="tabs">${(lang === "zh" ? ["zh", "en"] : ["en", "zh"]).map((l) => `<button data-side="${l}" aria-pressed="${l === side}">${w.tab[l](tally(line.src[l]).all)}</button>`).join("")}</div>`;
+    html += '<div class="src-list">';
+    if (line && side !== lang) html += `<p class="orig" lang="${side}"><span lang="${lang}">${w.orig[side]}</span>${bold(line.text[side])}${line.kind[lang] === "translated" ? `<span lang="${lang}">${w.isTr}</span>` : ""}</p>`;
+    if (!c.all) html += `<p class="ans">${w.never(nameOf(model))}</p>`;
+    show.forEach((l, i) => {
+      if (l[1] && (i === 0 || !show[i - 1][1])) html += `<p class="cuedhead">${w.cued}</p>`;
+      html += `<div class="src">${excerpt(l)}<button class="openx" data-open="${i}">${w.read}</button>${model === "other" ? ` <span class="meta">${esc(S[l[0]][1])}</span>` : ""}</div>`;
+    });
+    if (L.length > shown) html += `<button class="more" data-more>${w.more(Math.min(10, L.length - shown), L.length)}</button>`;
+    note.innerHTML = html + "</div>";
+  }
+  const lineOf = (key) => document.querySelector(`[data-k="${key}"]`);
+  function place(el) {
+    const inline = !wide.matches; note.classList.toggle("inline", inline);
+    if (inline) el.after(note); else $("page").append(note);
+    note.classList.add("open");
+    if (inline) { note.style.top = ""; return; }
+    const pt = $("page").getBoundingClientRect().top, top = el.getBoundingClientRect().top - pt;
+    note.style.top = Math.max(72 - pt, Math.min(top, innerHeight - pt - note.offsetHeight - 16)) + "px";
+  }
+  function show(key, pin) {
+    clearTimeout(timer);
+    if (open !== key) { shown = 5; side = LINES[key] ? LINES[key].from[lang] : null; }
+    open = key; pinned = pin; const el = lineOf(key);
+    document.querySelectorAll(".active").forEach((x) => x.classList.remove("active")); el.classList.add("active");
+    renderNote(); place(el);
+  }
+  function close() {
+    open = null; pinned = false; note.classList.remove("open", "inline"); $("page").append(note); note.innerHTML = "";
+    document.querySelectorAll(".active").forEach((x) => x.classList.remove("active"));
+  }
+  const remember = (hash) => { try { history.replaceState(null, "", `?lang=${lang}${hash ? "#" + hash : ""}`); } catch (e) { /* the frame does not allow it */ } };
+  const target = (e) => e.target.closest(".line, button.seen");
+  const toggle = (el) => { const k = el.dataset.k; if (open === k && pinned) { close(); return; } show(k, true); remember(k); };
+  $("models").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { model = b.dataset.m; relight(); } });
+  $("langs").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || b.dataset.lang === lang) return;
+    // keep the reader at the same line when the text is rewritten in the other language
+    const at = [...document.querySelectorAll(".sec, .line")].find((x) => x.getBoundingClientRect().top > 60), y = at && at.getBoundingClientRect().top;
+    const find = at && (at.id ? `#${at.id}` : `[data-k="${at.dataset.k}"]`);
+    close(); lang = b.dataset.lang; try { localStorage.setItem("kimi-lang", lang); } catch (err) { /* storage is off */ }
+    write(); remember("");
+    if (find && scrollY > 200) scrollTo(0, scrollY + document.querySelector(find).getBoundingClientRect().top - y);
+  });
+  document.addEventListener("click", (e) => { const el = target(e); if (el && !getSelection().toString()) toggle(el); });
+  document.addEventListener("mouseover", (e) => {
+    if (!wide.matches || pinned) return;
+    const el = target(e); clearTimeout(timer);
+    if (el && el.dataset.k !== open) timer = setTimeout(() => show(el.dataset.k, false), 90);
+    else if (!el && open && !e.target.closest("#note")) timer = setTimeout(close, 450);
+  });
+  note.addEventListener("click", (e) => {
+    const s = e.target.closest("[data-side]"), b = e.target.closest("[data-open]");
+    if (e.target.closest("[data-close]")) { const k = open; close(); lineOf(k).focus({ preventScroll: true }); }
+    else if (s) { side = s.dataset.side; shown = 5; pinned = true; renderNote(); note.querySelector(`[data-side="${side}"]`).focus({ preventScroll: true }); }
+    else if (e.target.closest("[data-more]")) { shown += 10; pinned = true; const y = note.querySelector(".src-list").scrollTop; renderNote(); note.querySelector(".src-list").scrollTop = y; }
+    else if (b) { pinned = true; dialog(+b.dataset.open); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ($("dlg").open) { if (e.key === "ArrowLeft") dialog(at - 1); if (e.key === "ArrowRight") dialog(at + 1); return; }
+    const el = document.activeElement;
+    if ((e.key === "Enter" || e.key === " ") && el.classList.contains("line")) { e.preventDefault(); toggle(el); }
+    if (e.key === "Escape" && open) close();
+    if ((e.key === "j" || e.key === "k") && !e.metaKey && !e.ctrlKey) {
+      const L = [...document.querySelectorAll(".line")], i = L.findIndex((x) => x.dataset.k === open), n = L[i < 0 ? 0 : i + (e.key === "j" ? 1 : -1)];
+      if (n) { n.scrollIntoView({ block: "center" }); show(n.dataset.k, true); n.focus({ preventScroll: true }); }
+    }
+  });
+  wide.addEventListener("change", () => { if (open) show(open, pinned); });
+
+  // ---------- one full reply ----------
+  let at = 0;
+  async function dialog(i) {
+    const L = linksOf(); if (i < 0 || i >= L.length) return; at = i;
+    await textsReady; if (!TEXTS) return;
+    const l = L[i], s = S[l[0]], t = TEXTS[l[0]], q = question(t);
+    $("dh").innerHTML = `<p>${esc(s[0] === "other" ? s[1] : nameOf(s[0]))}<small>${w.pos(i + 1, L.length, esc(s[4]), l[1])}${lang === "zh" ? "。" : ". "}${w.askedIn[langOf(q)]}</small></p>` +
+      `<button data-go="-1" ${i ? "" : "disabled"}>${w.prev}</button><button data-go="1" ${i < L.length - 1 ? "" : "disabled"}>${w.next}</button><button data-x>${w.close}</button>`;
+    $("db").innerHTML = t[0].map((m) => (m[0] === "assistant" ? `<h3>${w.earlier}</h3><p class="full">${esc(m[1])}</p>` : `${m[0] === "system" ? `<h3>${w.sys}</h3>` : ""}<p class="ask">${esc(m[1])}</p>`)).join("") +
+      (t[1] ? `<h3>${w.think}</h3><p class="full think">${marked(t[1], l[4], 0, t[1].length)}</p>` : "") + (t[2] ? `<h3>${w.ans}</h3><p class="full">${marked(t[2], l[5], 0, t[2].length)}</p>` : "");
+    if (!$("dlg").open) $("dlg").showModal();
+    $("dlg").scrollTop = 0;
+    const m = $("db").querySelector("mark"); if (m) $("dlg").scrollTop = m.getBoundingClientRect().top - $("dlg").getBoundingClientRect().top - 160;
+  }
+  $("dlg").addEventListener("click", (e) => {
+    if (e.target === $("dlg") || e.target.closest("[data-x]")) $("dlg").close();
+    const g = e.target.closest("[data-go]"); if (g) dialog(at + +g.dataset.go);
+  });
+
+  write();
+  textsReady.then(() => { if (open) renderNote(); });
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h && LINES[h]) { lineOf(h).scrollIntoView({ block: "center" }); show(h, true); } else if (h && $(h)) $(h).scrollIntoView();
+})();
+</script>
+</body>
+</html>
