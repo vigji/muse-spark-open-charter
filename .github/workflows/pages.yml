@@ -1,5 +1,5 @@
 # Serves the self-contained viz at https://vigji.github.io/muse-spark-open-charter/
-# and Kimi's identity document at https://vigji.github.io/muse-spark-open-charter/kimi/
+# and redirects /kimi/ to https://vigji.github.io/kimi-identity-document/
 name: Deploy viz to Pages
 
 on:
